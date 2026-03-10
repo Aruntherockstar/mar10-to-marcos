@@ -1,0 +1,17 @@
+BASE_URL=http://localhost:8080
+MODEL=llama-4-maverick
+OUT_DIR=/tmp/maverick-test3
+TEMPERATURE=0
+RUN_LONG_CONTEXT=0
+DATE=2026-03-10T18:27:09Z
+
+[vllm --version]
+INFO 03-10 11:27:11 [__init__.py:239] Automatically detected platform cuda.
+0.8.5
+
+[python3 version]
+Python 3.12.10
+
+[python vllm import]
+INFO 03-10 11:27:18 [__init__.py:239] Automatically detected platform cuda.
+0.8.5

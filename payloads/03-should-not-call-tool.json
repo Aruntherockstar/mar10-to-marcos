@@ -1,0 +1,26 @@
+{
+  "model": "llama-4-maverick",
+  "messages": [
+    {"role": "system", "content": "You are a helpful assistant. Only call tools when the user asks for external information that actually requires a tool. Otherwise answer normally."},
+    {"role": "user", "content": "Write a short haiku about fog over the bay."}
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Get the current weather for a location",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "location": {"type": "string"}
+          },
+          "required": ["location"]
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "max_tokens": 2048,
+  "temperature": 0
+}

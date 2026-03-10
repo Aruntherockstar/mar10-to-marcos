@@ -1,0 +1,47 @@
+{
+  "model": "llama-4-maverick",
+  "messages": [
+    {"role": "system", "content": "You are a helpful assistant. If the tool result fully answers the user, answer directly and do not call the tool again."},
+    {"role": "user", "content": "Use the weather tool to get the weather in San Francisco, then answer the user."},
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_abc",
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"location\":\"San Francisco\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_abc",
+      "name": "get_weather",
+      "content": "{\"location\":\"San Francisco\",\"temperature_f\":58,\"condition\":\"foggy\"}"
+    },
+    {"role": "user", "content": "Great, now answer using the tool result above."}
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Get the current weather for a location",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "location": {"type": "string"}
+          },
+          "required": ["location"]
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "max_tokens": 2048,
+  "temperature": 0
+}

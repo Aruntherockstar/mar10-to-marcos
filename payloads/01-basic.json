@@ -1,0 +1,8 @@
+{
+  "model": "llama-4-maverick",
+  "messages": [
+    {"role": "user", "content": "What is 2 + 2? Reply with just the number."}
+  ],
+  "max_tokens": 2048,
+  "temperature": 0
+}
